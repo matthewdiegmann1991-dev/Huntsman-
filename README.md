@@ -6,7 +6,7 @@ Install or update (the same command does both; run it in Termux):
 
 ```sh
 installer="${TMPDIR:-$PREFIX/tmp}/huntsman-install.sh"
-curl -fsSL https://raw.githubusercontent.com/EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-/main/install.sh -o "$installer" && bash "$installer"
+curl -fsSL https://raw.githubusercontent.com/matthewdiegmann1991-dev/Huntsman-/main/install.sh -o "$installer" && bash "$installer"
 ```
 
 A successful managed installation reports the actual installed commit and Web UI status.

@@ -1715,7 +1715,7 @@
       ],
       "interfaces": [
         "A. `pkg install -y termux-api jq curl coreutils`; SHA=<40-hex main commit with a main-<sha7> prebuilt>; EVID=~/handset-evidence-$SHA; mkdir -p $EVID; chmod 700 $EVID; cd $EVID.",
-        "B. curl -fsSL https://raw.githubusercontent.com/EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-/$SHA/install.sh -o install.sh; HUNTSMAN_REV=$SHA HUNTSMAN_REQUIRE_PREBUILT=1 bash install.sh >install.log 2>&1; echo install_exit=$? >>exits.txt.",
+        "B. curl -fsSL https://raw.githubusercontent.com/matthewdiegmann1991-dev/Huntsman-/$SHA/install.sh -o install.sh; HUNTSMAN_REV=$SHA HUNTSMAN_REQUIRE_PREBUILT=1 bash install.sh >install.log 2>&1; echo install_exit=$? >>exits.txt.",
         "C. identity.txt: date -u +%FT%TZ; huntsman-recon build-sha; grep ^revision= ~/.huntsman/installed-revision; sha256sum $(command -v huntsman-recon); od -An -tx1 -j18 -N2 $(command -v huntsman-recon); uname -m; getconf PAGESIZE; getprop ro.build.version.release; getprop ro.build.version.sdk; getprop ro.product.cpu.abi; echo $TERMUX_VERSION; id -u; stat -c %a ~/.huntsman ~/.huntsman.env. Expect build-sha = revision = SHA, machine bytes b7 00, aarch64, uid not 0, modes 700 and 600.",
         "D. huntsman-recon doctor --json >doctor.json; huntsman-recon doctor serve >doctor-serve.txt 2>&1; huntsman-recon credential-status >credential-status.txt 2>&1 (never committed); append each exit code to exits.txt.",
         "E. Harness pinned to the SHA: curl -fsSL .../$SHA/scripts/termux-runtime-acceptance.sh -o tra.sh; HSE_ACCEPTANCE_RADIO=1 bash tra.sh; echo harness_exit=$? >>exits.txt; copy ~/.huntsman/termux-acceptance.txt and termux-acceptance-server.log; grep -x 'PASS  TERMUX_RUNTIME_ACCEPTANCE' termux-acceptance.txt.",

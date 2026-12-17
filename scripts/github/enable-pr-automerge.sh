@@ -8,7 +8,7 @@ mode="$2"
 case "$mode" in check|enable) ;; *) echo 'mode must be check or enable' >&2; exit 2 ;; esac
 command -v gh >/dev/null || { echo 'missing gh CLI' >&2; exit 2; }
 command -v jq >/dev/null || { echo 'missing jq' >&2; exit 2; }
-repo="${GH_REPO:-EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-}"
+repo="${GH_REPO:-matthewdiegmann1991-dev/Huntsman-}"
 [[ "$repo" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || { echo 'invalid GH_REPO' >&2; exit 2; }
 
 # A software check is not a substitute for repository ruleset enforcement.

@@ -9,7 +9,7 @@ IFS=$'\n\t'
 # prove execution under a real Termux userspace.
 #
 # Canonical invocation, on the handset (no checkout needed):
-#   curl -fsSL https://raw.githubusercontent.com/EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-/main/scripts/termux-runtime-acceptance.sh -o "$TMPDIR/termux-runtime-acceptance.sh"
+#   curl -fsSL https://raw.githubusercontent.com/matthewdiegmann1991-dev/Huntsman-/main/scripts/termux-runtime-acceptance.sh -o "$TMPDIR/termux-runtime-acceptance.sh"
 #   bash "$TMPDIR/termux-runtime-acceptance.sh"
 #
 # HSE_ACCEPTANCE_HOST=1 runs every check except the two device ones on a build

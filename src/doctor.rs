@@ -32,11 +32,10 @@ use crate::scan_store::{MAX_SCANS, valid_id};
 use crate::serve_probe::{AddrSource, ServeProbe, ServeState};
 
 /// The repository `install.sh` builds from.
-pub const REPOSITORY: &str =
-    "https://github.com/EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-.git";
+pub const REPOSITORY: &str = "https://github.com/matthewdiegmann1991-dev/Huntsman-.git";
 /// The one-line installer, as README and `docs/INSTALL.md` give it. It rebuilds and reinstalls
 /// this binary from `main` and re-runs the install acceptance.
-pub const REINSTALL: &str = "curl -fsSL https://raw.githubusercontent.com/EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-/main/install.sh -o \"$TMPDIR/huntsman-install.sh\" && bash \"$TMPDIR/huntsman-install.sh\"";
+pub const REINSTALL: &str = "curl -fsSL https://raw.githubusercontent.com/matthewdiegmann1991-dev/Huntsman-/main/install.sh -o \"$TMPDIR/huntsman-install.sh\" && bash \"$TMPDIR/huntsman-install.sh\"";
 /// The command that runs every repair `doctor` can make.
 pub const FIX: &str = "huntsman-recon fix";
 /// The install record `install.sh` writes once its acceptance passes.

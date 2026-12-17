@@ -69,7 +69,7 @@ pub const PWNED_PASSWORDS_BASE: &str = "https://api.pwnedpasswords.com";
 pub const USER_AGENT: &str = concat!(
     "huntsman-search-engine/",
     env!("CARGO_PKG_VERSION"),
-    " (+https://github.com/EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-)"
+    " (+https://github.com/matthewdiegmann1991-dev/Huntsman-)"
 );
 
 /// How a keyed request authenticates.

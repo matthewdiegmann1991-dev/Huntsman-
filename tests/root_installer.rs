@@ -212,7 +212,7 @@ fn assert_first_install_contract(calls: &str, temp: &Path, root: &Path, tmpdir: 
     );
     assert!(
         calls.contains(
-            "cargo install --git https://github.com/EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-.git"
+            "cargo install --git https://github.com/matthewdiegmann1991-dev/Huntsman-.git"
         ),
         "{calls}"
     );
@@ -367,7 +367,7 @@ fn root_installer_builds_huntsman_recon_and_forwards_an_optional_revision() {
         "caller-selected cache must be preserved: {calls}"
     );
     assert!(
-        calls.contains("git ls-remote --exit-code https://github.com/EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-.git refs/heads/main"),
+        calls.contains("git ls-remote --exit-code https://github.com/matthewdiegmann1991-dev/Huntsman-.git refs/heads/main"),
         "moving main must be resolved exactly once before Cargo: {calls}"
     );
     assert!(
@@ -1167,13 +1167,13 @@ fn when_main_has_no_build_yet_the_newest_published_commit_is_installed() {
     ] {
         assert!(
             calls.contains(&format!(
-                "curl https://raw.githubusercontent.com/EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-/{older}/{path}"
+                "curl https://raw.githubusercontent.com/matthewdiegmann1991-dev/Huntsman-/{older}/{path}"
             )),
             "fallback must fetch {path} from its accepted binary commit: {calls}"
         );
         assert!(
             !calls.contains(&format!(
-                "curl https://raw.githubusercontent.com/EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-/{DEFAULT_MAIN_REV}/{path}"
+                "curl https://raw.githubusercontent.com/matthewdiegmann1991-dev/Huntsman-/{DEFAULT_MAIN_REV}/{path}"
             )),
             "fallback must not mix newer launcher code with older binary: {calls}"
         );
@@ -1957,7 +1957,7 @@ fn the_huntsman_command_and_its_shortcuts_come_from_the_same_commit() {
     assert!(!t.temp.join(".bashrc").exists());
     assert!(
         t.calls().contains(&format!(
-            "curl https://raw.githubusercontent.com/EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-/{BUILT_REV}/scripts/termux/huntsman"
+            "curl https://raw.githubusercontent.com/matthewdiegmann1991-dev/Huntsman-/{BUILT_REV}/scripts/termux/huntsman"
         )),
         "{}",
         t.calls()

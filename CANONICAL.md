@@ -2,7 +2,7 @@
 
 One operator repository. One crate. One installed binary.
 
-- Repository: `EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-`
+- Repository: `matthewdiegmann1991-dev/Huntsman-`
 - Binary: `huntsman-recon`
 - Package: `huntsman-recon` 0.2.0, edition 2024, rust-version 1.87
 - Runtime dependencies (see authoritative `Cargo.toml`): serde, serde_json, thiserror, ureq, ring, miniz_oxide, crc32fast
@@ -26,7 +26,7 @@ Phone install remains `install.sh` (pins `main` to one SHA, installs `huntsman-r
 Other copies are not this engine:
 
 - `huntsman-rcvf` is a divergent experiment. Do not install it over this binary.
-- `Huntsman-` is not the operator binary.
+- `Huntsman-` is the canonical operator repository; `main` is the release source.
 - `HSE-BLE-API-` is the BLE radar APK. It stays a separate runtime because it is not a Termux crate.
 - `huntsman-bse-radar` is the Termux seam to that radar. It is not a second search engine.
 

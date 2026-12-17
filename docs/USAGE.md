@@ -29,7 +29,7 @@ published one; it compiles from source only when none exists or
 acceptance, and records the accepted revision before reporting success:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-/main/install.sh -o "$TMPDIR/huntsman-install.sh" && bash "$TMPDIR/huntsman-install.sh"
+curl -fsSL https://raw.githubusercontent.com/matthewdiegmann1991-dev/Huntsman-/main/install.sh -o "$TMPDIR/huntsman-install.sh" && bash "$TMPDIR/huntsman-install.sh"
 ```
 
 No root, proot, system service, or writable Android system partition is used.

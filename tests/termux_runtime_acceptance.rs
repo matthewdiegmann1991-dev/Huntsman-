@@ -272,7 +272,7 @@ fn without_host_mode_the_harness_still_refuses_a_host_that_is_not_a_handset() {
 #[test]
 fn install_doc_fetches_the_harness_from_its_real_path() {
     let url = format!(
-        "https://raw.githubusercontent.com/EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-/main/{HARNESS}"
+        "https://raw.githubusercontent.com/matthewdiegmann1991-dev/Huntsman-/main/{HARNESS}"
     );
     let doc = fs::read_to_string(PathBuf::from(env!("CARGO_MANIFEST_DIR")).join("docs/INSTALL.md"))
         .unwrap();

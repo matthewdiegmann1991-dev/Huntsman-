@@ -39,7 +39,7 @@ case "$p" in
 esac
 MOCK
 chmod +x "$tmp/bin/gh"
-export PATH="$tmp/bin:$PATH" GH_REPO='EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-'
+export PATH="$tmp/bin:$PATH" GH_REPO='matthewdiegmann1991-dev/Huntsman-'
 export MOCK_LOG="$tmp/log" POLICY_FILE="$root/scripts/github/merge-policy.json"
 script="$root/scripts/github/enable-pr-automerge.sh"
 pass=0
