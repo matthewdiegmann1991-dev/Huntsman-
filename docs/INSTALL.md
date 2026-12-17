@@ -16,7 +16,7 @@ run:
 
 ```sh
 installer="${TMPDIR:-$PREFIX/tmp}/huntsman-install.sh"
-curl -fsSL https://raw.githubusercontent.com/EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-/main/install.sh -o "$installer"
+curl -fsSL https://raw.githubusercontent.com/matthewdiegmann1991-dev/Huntsman-/main/install.sh -o "$installer"
 bash "$installer"
 ```
 
@@ -193,7 +193,7 @@ build needs no compiler. It downloads one
 binary of about 5 MB instead of compiling on the phone:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-/main/.github/scripts/install-termux.sh -o "$TMPDIR/install-termux.sh"
+curl -fsSL https://raw.githubusercontent.com/matthewdiegmann1991-dev/Huntsman-/main/.github/scripts/install-termux.sh -o "$TMPDIR/install-termux.sh"
 bash "$TMPDIR/install-termux.sh"
 ```
 
@@ -209,12 +209,12 @@ release. Relevant main pushes are always built and verified, but a build
 superseded before publication remains an Actions artifact rather than minting a
 historical release tag. To install one specific build, select a commit tag from
 the repository's
-[Releases](https://github.com/EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-/releases)
+[Releases](https://github.com/matthewdiegmann1991-dev/Huntsman-/releases)
 page and replace `main-<commit>` below with that exact tag:
 
 ```sh
 TAG=main-<commit>
-curl -fsSL "https://github.com/EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-/releases/download/$TAG/install-termux.sh" -o install-termux.sh
+curl -fsSL "https://github.com/matthewdiegmann1991-dev/Huntsman-/releases/download/$TAG/install-termux.sh" -o install-termux.sh
 bash ./install-termux.sh
 ```
 
@@ -393,7 +393,7 @@ This places the binary in Cargo's configured install directory (usually
 default branch without cloning first:
 
 ```sh
-cargo install --git https://github.com/EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-.git --locked huntsman-recon
+cargo install --git https://github.com/matthewdiegmann1991-dev/Huntsman-.git --locked huntsman-recon
 ```
 
 ## Build, test, and run from a checkout
@@ -417,7 +417,7 @@ does not prove execution inside a real Termux userspace. After installing
 `huntsman-recon` on a handset, run these two commands; they need no checkout:
 
 ```sh
-curl -fsSL https://raw.githubusercontent.com/EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-/main/scripts/termux-runtime-acceptance.sh -o "$TMPDIR/termux-runtime-acceptance.sh"
+curl -fsSL https://raw.githubusercontent.com/matthewdiegmann1991-dev/Huntsman-/main/scripts/termux-runtime-acceptance.sh -o "$TMPDIR/termux-runtime-acceptance.sh"
 bash "$TMPDIR/termux-runtime-acceptance.sh"
 ```
 

@@ -5,7 +5,7 @@ IFS=$'\n\t'
 # The GitHub repository everything is installed from: the source build, the prebuilt release and
 # the helper scripts. HUNTSMAN_REPO=OWNER/NAME installs from another copy, such as a fork; it is
 # checked below before anything is fetched.
-readonly REPO_SLUG="${HUNTSMAN_REPO:-EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-}"
+readonly REPO_SLUG="${HUNTSMAN_REPO:-matthewdiegmann1991-dev/Huntsman-}"
 readonly REPO="https://github.com/${REPO_SLUG}.git"
 readonly TERMUX_PREFIX="${PREFIX:-/data/data/com.termux/files/usr}"
 readonly ASSET="huntsman-recon-aarch64-linux-android"
@@ -115,7 +115,7 @@ install_legacy_hse() {
     legacy_download="$downloaded"
     installer="$downloaded"
     curl -fsSL --proto '=https' \
-      "https://raw.githubusercontent.com/EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-/legacy-hse/install.sh" \
+      "https://raw.githubusercontent.com/${REPO_SLUG}/legacy-hse/install.sh" \
       -o "$installer"
   fi
   set +e

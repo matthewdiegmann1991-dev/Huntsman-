@@ -69,7 +69,7 @@ esac
 MOCK
 chmod +x "$tmp/bin/gh"
 export PATH="$tmp/bin:$PATH"
-export GH_REPO="EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-"
+export GH_REPO="matthewdiegmann1991-dev/Huntsman-"
 export POLICY_FILE="$root/scripts/github/merge-policy.json"
 export MOCK_LOG="$tmp/log"
 export MOCK_STATE="$tmp/installed"

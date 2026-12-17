@@ -8,7 +8,7 @@ case "$mode" in check|apply) ;; *) echo 'usage: merge-policy.sh [check|apply]' >
 command -v gh >/dev/null || { echo 'missing gh CLI' >&2; exit 2; }
 command -v jq >/dev/null || { echo 'missing jq' >&2; exit 2; }
 
-repo="${GH_REPO:-EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-}"
+repo="${GH_REPO:-matthewdiegmann1991-dev/Huntsman-}"
 [[ "$repo" =~ ^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$ ]] || {
   echo 'GH_REPO must be owner/name' >&2
   exit 2

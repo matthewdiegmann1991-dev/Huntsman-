@@ -24,7 +24,7 @@
 set -u
 
 # --- configuration ---------------------------------------------------------
-REPO_URL="${REPO_URL:-https://github.com/EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-.git}"
+REPO_URL="${REPO_URL:-https://github.com/matthewdiegmann1991-dev/Huntsman-.git}"
 WORK="${WORK:-$HOME/hse-upgrade}"
 REF="${REF:-origin/main}"
 JOBS="${JOBS:-2}"

@@ -25,7 +25,7 @@ publication checks are deliberately not listed as PR requirements.
    ```
 
 3. Confirm the settings at
-   `https://github.com/EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-/settings/rules`
+   `https://github.com/matthewdiegmann1991-dev/Huntsman-/settings/rules`
    and verify a deliberately failing check actually blocks a test PR. A successful
    `check` verifies API configuration but **cannot by itself prove enforcement**.
 

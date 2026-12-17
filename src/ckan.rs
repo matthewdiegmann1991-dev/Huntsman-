@@ -22,7 +22,6 @@ pub struct Response {
 pub struct ResultSet {
     #[serde(default)]
     pub total: Option<u64>,
-    #[serde(default)]
     pub records: Vec<Map<String, Value>>,
 }
 
@@ -73,12 +72,18 @@ pub fn datastore_search_url(action_base: &str, resource_id: &str, q: &str, limit
 /// Returns [`crate::Error::Invalid`] when the CKAN envelope explicitly reports
 /// `success=false`.
 pub fn check_envelope(response: Response, module: &str) -> Result<Option<ResultSet>, crate::Error> {
-    if response.success == Some(false) {
-        Err(crate::Error::Invalid(format!(
+    match response.success {
+        Some(false) => Err(crate::Error::Invalid(format!(
             "{module}: CKAN datastore_search returned success=false (bad resource id or portal error)"
-        )))
-    } else {
-        Ok(response.result)
+        ))),
+        None => Err(crate::Error::Invalid(format!(
+            "{module}: CKAN datastore_search envelope did not explicitly report success=true"
+        ))),
+        Some(true) => response.result.map(Some).ok_or_else(|| {
+            crate::Error::Invalid(format!(
+                "{module}: CKAN datastore_search response had no result envelope"
+            ))
+        }),
     }
 }
 
@@ -167,15 +172,44 @@ pub fn parse_datastore(
             "CKAN response had no result envelope".to_owned(),
         ),
         Ok(Some(result)) => {
-            let outcome = if result.records.is_empty() {
-                SourceExecutionOutcome::valid_zero(module, now_unix)
-            } else {
-                SourceExecutionOutcome::success(module, now_unix, result.records.len())
+            let count = result.records.len() as u64;
+            if let Some(total) = result.total.filter(|&total| count > total) {
+                return drift(
+                    SourceOutcomeKind::SchemaDrift,
+                    Some(response.status),
+                    format!("CKAN result count is inconsistent: total={total}, records={count}"),
+                );
             }
-            .with_http_status(response.status);
-            let outcome = match result.truncation() {
-                Some(note) => outcome.with_detail(note),
-                None => outcome,
+            let partial = result.truncation().or_else(|| {
+                result
+                    .total
+                    .is_none()
+                    .then(|| "CKAN result omitted total; page completeness is unknown".to_owned())
+            });
+            let outcome = if result.records.is_empty() {
+                if result.total == Some(0) {
+                    SourceExecutionOutcome::valid_zero(module, now_unix)
+                        .with_http_status(response.status)
+                } else {
+                    SourceExecutionOutcome::observed(
+                        module,
+                        now_unix,
+                        SourceOutcomeKind::Inconclusive,
+                        Some(response.status),
+                        Some(0),
+                        partial.unwrap_or_else(|| {
+                            "CKAN returned no records without a complete zero result".to_owned()
+                        }),
+                    )
+                }
+            } else {
+                let outcome =
+                    SourceExecutionOutcome::success(module, now_unix, result.records.len())
+                        .with_http_status(response.status);
+                match partial {
+                    Some(note) => outcome.with_detail(note),
+                    None => outcome,
+                }
             };
             (outcome, result.records)
         }
@@ -257,8 +291,17 @@ mod tests {
 
         for body in [r#"{"success":true}"#, r"{}"] {
             let response: Response = serde_json::from_str(body).expect("response");
-            assert!(check_envelope(response, "ckan_test").expect("ok").is_none());
+            assert!(check_envelope(response, "ckan_test").is_err());
         }
+
+        let missing_success: Response =
+            serde_json::from_str(r#"{"result":{"total":0,"records":[]}}"#).expect("response");
+        assert!(
+            check_envelope(missing_success, "ckan_test")
+                .expect_err("missing success must fail")
+                .to_string()
+                .contains("success=true")
+        );
     }
 
     #[test]

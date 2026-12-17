@@ -26,7 +26,7 @@ set -euo pipefail
 # release published by another copy, such as a fork.
 RECON_REPO_DEFAULT="@RECON_REPO@"
 case "$RECON_REPO_DEFAULT" in
-  @*@) RECON_REPO_DEFAULT="EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-" ;;
+  @*@) RECON_REPO_DEFAULT="matthewdiegmann1991-dev/Huntsman-" ;;
 esac
 REPO="${HUNTSMAN_REPO:-$RECON_REPO_DEFAULT}"
 RECON_TAG_DEFAULT="@RECON_TAG@"

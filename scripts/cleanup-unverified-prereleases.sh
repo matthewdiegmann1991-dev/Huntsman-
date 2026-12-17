@@ -13,7 +13,7 @@ esac
 
 root="$(CDPATH= cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.." && pwd)"
 manifest="$root/.github/unverified-prereleases.json"
-repo="${GH_REPO:-${GITHUB_REPOSITORY:-EmmmmDeee/Huntsman-Search-Engine-HSE-Termux-Android-Aarch64-Rust-}}"
+repo="${GH_REPO:-${GITHUB_REPOSITORY:-matthewdiegmann1991-dev/Huntsman-}}"
 
 for tool in gh jq; do
   command -v "$tool" >/dev/null 2>&1 || { echo "missing required tool: $tool" >&2; exit 1; }
